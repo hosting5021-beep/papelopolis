@@ -11,7 +11,7 @@ export default function Login({ navegar, iniciarSesion }) {
     }
 
     try {
-      const respuesta = await fetch("https://harmonic-cyan-frog-90.hostingersite.com/papelopolis-api/login.php", {
+      const respuesta = await fetch("https://free-aqua-lion-05.hostingersite.com/papelopolis-api/login.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ correo, contrasena }),

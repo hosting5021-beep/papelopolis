@@ -111,7 +111,7 @@ export default function Pago({ carrito, guardarCarrito, usuario, navegar }) {
 
     try {
       const respuesta = await fetch(
-        "https://harmonic-cyan-frog-90.hostingersite.com/papelopolis-api/procesar_pedido.php",
+        "https://free-aqua-lion-05.hostingersite.com/papelopolis-api/procesar_pedido.php",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

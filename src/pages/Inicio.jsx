@@ -5,7 +5,7 @@ export default function Inicio({ navegar, agregarProducto }) {
   const [busqueda, setBusqueda] = useState("");
 
   useEffect(() => {
-    fetch("https//harmonic-cyan-frog-90.hostingersite.com/papelopolis-api/productos.php")
+    fetch("https://free-aqua-lion-05.hostingersite.com/papelopolis-api/productos.php")
       .then((res) => res.json())
       .then((data) => setProductos(data))
       .catch(() => console.error("Error cargando productos desde MySQL"));

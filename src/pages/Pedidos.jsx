@@ -9,7 +9,7 @@ export default function Pedidos({ usuario, navegar }) {
     if (usuario?.id) params.append("usuario_id", usuario.id);
     if (usuario?.rol === "admin") params.append("es_admin", "1");
 
-    fetch(`https://harmonic-cyan-frog-90.hostingersite.com/papelopolis-api/obtener_pedidos.php?${params.toString()}`)
+    fetch(`https://free-aqua-lion-05.hostingersite.com/papelopolis-api/obtener_pedidos.php?${params.toString()}`)
       .then((res) => res.json())
       .then((data) => {
         setPedidos(data);
