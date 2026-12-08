@@ -3,6 +3,13 @@ import mysql from "mysql2/promise";
 import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
+import fs from "fs";
+import { execSync } from "child_process";
+
+if (!fs.existsSync("dist")) {
+  console.log("Compilando frontend con Vite...");
+  execSync("npx vite build", { stdio: "inherit" });
+}
 
 dotenv.config();
 
