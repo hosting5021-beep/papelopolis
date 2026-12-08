@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "main": "server.js",
   "type": "module",
-"scripts": {
+  "scripts": {
     "dev": "vite",
-    "build": "node -e \"console.log('Listo')\"",
-    "start": "npx vite build && node server.js",
+    "build": "vite build",
+    "start": "node server.js",
     "lint": "eslint ."
   },
   "dependencies": {
