@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "main": "server.js",
   "type": "module",
-  "scripts": {
+"scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node build.js",
     "start": "node server.js",
     "lint": "eslint ."
   },
