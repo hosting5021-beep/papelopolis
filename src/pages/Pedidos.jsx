@@ -9,13 +9,16 @@ export default function Pedidos({ usuario, navegar }) {
     if (usuario?.id) params.append("usuario_id", usuario.id);
     if (usuario?.rol === "admin") params.append("es_admin", "1");
 
-    fetch(`https://free-aqua-lion-05.hostingersite.com/papelopolis-api/obtener_pedidos.php?${params.toString()}`)
+    fetch(`/api/pedidos?${params.toString()}`)
       .then((res) => res.json())
       .then((data) => {
-        setPedidos(data);
+        setPedidos(Array.isArray(data) ? data : []);
         setCargando(false);
       })
-      .catch(() => setCargando(false));
+      .catch(() => {
+        setPedidos([]);
+        setCargando(false);
+      });
   }, [usuario]);
 
   return (

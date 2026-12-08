@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const API_URL = "https://free-aqua-lion-05.hostingersite.com/papelopolis-api/productos.php";
+const API_URL = "/api/productos";
 
 export default function Inventario() {
   const [productos, setProductos] = useState([]);

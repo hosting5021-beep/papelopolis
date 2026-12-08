@@ -11,7 +11,7 @@ export default function Login({ navegar, iniciarSesion }) {
     }
 
     try {
-      const respuesta = await fetch("https://free-aqua-lion-05.hostingersite.com/papelopolis-api/login.php", {
+      const respuesta = await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ correo, contrasena }),
@@ -25,7 +25,7 @@ export default function Login({ navegar, iniciarSesion }) {
         alert(resultado.mensaje);
       }
     } catch {
-      alert("No se pudo conectar con XAMPP. Verifica que Apache esté encendido.");
+      alert("No se pudo conectar con el servidor.");
     }
   }
 
@@ -45,8 +45,6 @@ export default function Login({ navegar, iniciarSesion }) {
         <button type="submit" className="boton-principal">
           INGRESAR
         </button>
-
-
 
         <button type="button" className="enlace-auth" onClick={() => navegar("registro")}>
           ¿NO TIENES CUENTA?

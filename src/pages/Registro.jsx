@@ -17,12 +17,12 @@ export default function Registro({ navegar }) {
       return;
     }
 
-    try {
-      const respuesta = await fetch("https://free-aqua-lion-05.hostingersite.com/papelopolis-api/registro.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, correo, contrasena }),
-      });
+try {
+  const respuesta = await fetch("/api/registro", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nombre, correo, contrasena }),
+  });
 
       const resultado = await respuesta.json();
       alert(resultado.mensaje);
