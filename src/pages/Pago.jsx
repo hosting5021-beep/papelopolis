@@ -111,7 +111,7 @@ export default function Pago({ carrito, guardarCarrito, usuario, navegar }) {
 
     try {
       const respuesta = await fetch(
-        "https://free-aqua-lion-05.hostingersite.com/papelopolis-api/procesar_pedido.php",
+        "/api/pedidos",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -154,7 +154,7 @@ export default function Pago({ carrito, guardarCarrito, usuario, navegar }) {
         alert(resultado.mensaje || "No se pudo procesar el pedido.");
       }
     } catch {
-      alert("No se pudo conectar con XAMPP. Verifica que Apache y MySQL estén encendidos.");
+alert("Error de conexión con el servidor al procesar el pedido.");
     } finally {
       setProcesando(false);
     }

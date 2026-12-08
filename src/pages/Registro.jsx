@@ -31,7 +31,7 @@ try {
         navegar("login");
       }
     } catch {
-      alert("No se pudo conectar con XAMPP. Verifica que Apache esté encendido.");
+      alert("Error de conexión con el servidor al registrar.");
     }
   }
 

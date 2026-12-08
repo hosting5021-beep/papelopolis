@@ -23,7 +23,6 @@ const pool = mysql.createPool({
 });
 
 // --- PRODUCTOS ---
-// Obtener todos los productos
 app.get("/api/productos", async (req, res) => {
   try {
     const [rows] = await pool.query("SELECT * FROM productos ORDER BY id ASC");
@@ -34,7 +33,6 @@ app.get("/api/productos", async (req, res) => {
   }
 });
 
-// Crear producto (Inventario)
 app.post("/api/productos", async (req, res) => {
   const { nombre, categoria, precio, stock, imagen, oferta = "" } = req.body;
   try {
@@ -49,7 +47,6 @@ app.post("/api/productos", async (req, res) => {
   }
 });
 
-// Editar producto (Inventario)
 app.put("/api/productos/:id", async (req, res) => {
   const { id } = req.params;
   const { nombre, categoria, precio, stock, imagen, oferta = "" } = req.body;
@@ -65,7 +62,6 @@ app.put("/api/productos/:id", async (req, res) => {
   }
 });
 
-// Eliminar producto (Inventario)
 app.delete("/api/productos/:id", async (req, res) => {
   const { id } = req.params;
   try {
@@ -141,6 +137,62 @@ app.get("/api/pedidos", async (req, res) => {
   } catch (error) {
     console.error("Error GET /api/pedidos:", error);
     res.status(500).json({ error: "Error al obtener pedidos" });
+  }
+});
+
+app.post("/api/pedidos", async (req, res) => {
+  const usuario_id = req.body.usuario_id ? Number(req.body.usuario_id) : null;
+  const carrito = req.body.carrito || [];
+  const total = Number(req.body.total || 0);
+  const entrega = req.body.entregaTexto || "Recoger en tienda";
+  const metodo_pago = req.body.metodoPago || "Tarjeta";
+
+  if (!carrito.length) {
+    return res.json({ ok: false, mensaje: "El carrito está vacío." });
+  }
+
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+
+    const [result] = await connection.query(
+      "INSERT INTO pedidos (usuario_id, total, entrega, metodo_pago, estado) VALUES (?, ?, ?, ?, 'En preparación')",
+      [usuario_id, total, entrega, metodo_pago]
+    );
+    const pedido_id = result.insertId;
+    const folio = "PAP-" + String(pedido_id).padStart(5, "0");
+
+    await connection.query("UPDATE pedidos SET folio = ? WHERE id = ?", [
+      folio,
+      pedido_id,
+    ]);
+
+    for (const item of carrito) {
+      const prod_id = Number(item.id);
+      const cant = Number(item.cantidad);
+      const precio = Number(item.precio);
+
+      await connection.query(
+        "UPDATE productos SET stock = GREATEST(0, stock - ?) WHERE id = ?",
+        [cant, prod_id]
+      );
+
+      await connection.query(
+        "INSERT INTO detalle_pedidos (pedido_id, producto_id, cantidad, precio_unitario) VALUES (?, ?, ?, ?)",
+        [pedido_id, prod_id, cant, precio]
+      );
+    }
+
+    await connection.commit();
+    res.json({ ok: true, folio });
+  } catch (error) {
+    await connection.rollback();
+    console.error("Error POST /api/pedidos:", error);
+    res
+      .status(500)
+      .json({ ok: false, mensaje: "Error al guardar el pedido: " + error.message });
+  } finally {
+    connection.release();
   }
 });
 
