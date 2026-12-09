@@ -26,7 +26,12 @@ const pool = mysql.createPool({
 app.get("/api/productos", async (req, res) => {
   try {
     const [rows] = await pool.query("SELECT * FROM productos ORDER BY id ASC");
-    res.json(rows);
+    const productos = rows.map((p) => ({
+      ...p,
+      precio: Number(p.precio),
+      stock: Number(p.stock),
+    }));
+    res.json(productos);
   } catch (error) {
     console.error("Error GET /api/productos:", error);
     res.status(500).json({ error: "Error al obtener productos" });
@@ -122,18 +127,20 @@ app.post("/api/registro", async (req, res) => {
 app.get("/api/pedidos", async (req, res) => {
   const { usuario_id, es_admin } = req.query;
   try {
+    let rows = [];
     if (es_admin === "1") {
-      const [rows] = await pool.query("SELECT * FROM pedidos ORDER BY fecha DESC");
-      return res.json(rows);
-    }
-    if (usuario_id) {
-      const [rows] = await pool.query(
+      [rows] = await pool.query("SELECT * FROM pedidos ORDER BY fecha DESC");
+    } else if (usuario_id) {
+      [rows] = await pool.query(
         "SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY fecha DESC",
         [usuario_id]
       );
-      return res.json(rows);
     }
-    res.json([]);
+    const pedidos = rows.map((p) => ({
+      ...p,
+      total: Number(p.total),
+    }));
+    res.json(pedidos);
   } catch (error) {
     console.error("Error GET /api/pedidos:", error);
     res.status(500).json({ error: "Error al obtener pedidos" });
